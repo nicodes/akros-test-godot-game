@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories: [/, /.akros]
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 3
+      exclude: ["nicodes/akros*"]
+    groups:
+      akros:
+        patterns: ["nicodes/akros*"]
+      workflow-pins:
+        patterns: ["*"]
+        exclude-patterns: ["nicodes/akros*"]

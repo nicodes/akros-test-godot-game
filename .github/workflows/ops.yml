@@ -1,0 +1,20 @@
+name: ops
+on:
+  schedule:
+    - cron: '6 11 * * *'
+
+permissions: {}
+
+jobs:
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.akros
+      - run: mise run setup
+      - run: mise run test:security
