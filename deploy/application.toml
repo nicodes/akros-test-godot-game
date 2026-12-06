@@ -1,0 +1,19 @@
+kind = 'komizo.application'
+version = 1
+application = 'packet-fixture'
+
+[workload]
+services = {}
+jobs = {}
+networks = {}
+volumes = {}
+readiness = [{ url = 'https://packet.example/', status = 200 }]
+
+[workload.assets.web]
+artifact = 'web'
+serving = { fallbacks = ['index.html'] }
+
+[[workload.routes]]
+host = 'packet.example'
+path = '/'
+target = { kind = 'asset', name = 'web' }

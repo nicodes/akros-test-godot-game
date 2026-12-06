@@ -1,0 +1,18 @@
+version = 1
+application = 'deploy/application.toml'
+
+[renderer]
+tag = 'v0.6.12'
+source = '91b165dcd985bf5f602822e1bff5b524132e4a39'
+sha256 = { x86_64 = 'fb677f9ad73a38ef5b37d4a6386736fd28c99d4ca086e923a8c2911e732c4402' }
+
+[files]
+'static/web.tar.gz' = 'tests/packet-site'
+
+[repositories]
+web = 'ghcr.io/nicodes/akros-packet-fixture-web'
+
+[static_limits.'static/web.tar.gz']
+max_bytes = 16384
+max_file_bytes = 4096
+max_files = 8

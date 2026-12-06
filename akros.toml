@@ -1,7 +1,2 @@
 version = 1
 stack = "godot-game"
-
-[[check.allow]]
-rule = "C-STRUCT"
-path = ".github/workflows/deploy.yml"
-reason = "This CI fixture has no deployment target."
