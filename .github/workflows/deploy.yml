@@ -1,0 +1,67 @@
+name: Fixture packet
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  build-test:
+    name: Build and test delivery
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      packet: ${{ steps.packet.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.akros
+      - run: mise run setup
+      - run: mise run build
+      - run: mise run test
+      - run: mise run test:integration
+      - name: Assemble the tested fixture packet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: akros packet build deploy/packet.toml .artifacts/delivery
+      - id: packet
+        uses: actions/upload-artifact@v7
+        with:
+          name: komizo-packet-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .artifacts/delivery/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  attest:
+    name: Attest packet
+    if: github.ref == 'refs/heads/main'
+    needs: build-test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ needs.build-test.outputs.packet }}
+          path: packet
+      - uses: ./.akros
+        with:
+          task: binary-only
+      - run: akros packet verify packet "$GITHUB_SHA"
+      - uses: ./.akros
+        with:
+          task: attest
+          subject-path: packet/inventory.json
