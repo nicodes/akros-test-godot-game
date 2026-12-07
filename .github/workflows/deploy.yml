@@ -3,6 +3,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      source:
+        description: Expected merged main revision
+        type: string
 
 permissions: {}
 
@@ -20,6 +24,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Confirm dispatched source
+        if: inputs.source != ''
+        env:
+          EXPECTED_SOURCE: ${{ inputs.source }}
+        run: test "$GITHUB_SHA" = "$EXPECTED_SOURCE"
       - uses: ./.akros
       - run: mise run setup
       - run: mise run build
