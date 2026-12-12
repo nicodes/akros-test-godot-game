@@ -37,7 +37,7 @@ jobs:
       - name: Assemble the tested fixture packet
         env:
           GH_TOKEN: ${{ github.token }}
-        run: akros packet build deploy/packet.toml .artifacts/delivery
+        run: komizo packet build deploy/packet.toml .artifacts/delivery
       - id: packet
         uses: actions/upload-artifact@v7
         with:
@@ -66,10 +66,13 @@ jobs:
         with:
           artifact-ids: ${{ needs.build-test.outputs.packet }}
           path: packet
-      - uses: ./.akros
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78
         with:
-          task: binary-only
-      - run: akros packet verify packet "$GITHUB_SHA"
+          version: '2026.9.12'
+          cache: false
+          env: false
+          install_args: --locked github:nicodes/komizo
+      - run: komizo packet verify packet "$GITHUB_SHA"
       - uses: ./.akros
         with:
           task: attest
