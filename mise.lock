@@ -37,6 +37,20 @@ url = "https://github.com/nicodes/akros/releases/download/v0.0.8/akros-v0.0.8-x8
 url_api = "https://api.github.com/repos/nicodes/akros/releases/assets/838947715"
 provenance = "github-attestations"
 
+[[tools."github:nicodes/komizo"]]
+version = "0.7.0"
+backend = "github:nicodes/komizo"
+specifiers = ["v0.7.0"]
+
+[tools."github:nicodes/komizo".options]
+asset_pattern = "komizo_Linux_x86_64.tar.gz"
+
+[tools."github:nicodes/komizo"."platforms.linux-x64"]
+checksum = "sha256:4682f65ad40a4a411c2da3dff9350551d46ba17433bc8513a839cc805efc4aff"
+url = "https://github.com/nicodes/komizo/releases/download/v0.7.0/komizo_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/nicodes/komizo/releases/assets/868886261"
+provenance = "github-attestations"
+
 [[tools.gitleaks]]
 version = "8.30.1"
 backend = "aqua:gitleaks/gitleaks"
