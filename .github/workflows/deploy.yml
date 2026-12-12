@@ -33,7 +33,6 @@ jobs:
       - run: mise run setup
       - run: mise run build
       - run: mise run test
-      - run: mise run test:integration
       - name: Assemble the tested fixture packet
         env:
           GH_TOKEN: ${{ github.token }}

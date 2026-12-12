@@ -1,2 +1,4 @@
 version = 1
+stack_version = 1
 stack = "godot-game"
+delivery = "komizo"

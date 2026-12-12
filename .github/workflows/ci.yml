@@ -36,7 +36,8 @@ jobs:
           EXPECTED_SOURCE: ${{ inputs.source }}
       - run: mise run setup
       - run: mise run build
-      - run: mise run test
+      - run: mise run test:lint
+      - run: mise run test:security
 
   unit:
     name: ${{ github.event.pull_request.draft == true && 'Draft - Godot unit' || format('Godot unit ({0}/2)', matrix.shard) }}
