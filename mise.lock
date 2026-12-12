@@ -27,28 +27,28 @@ url = "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot
 url_api = "https://api.github.com/repos/godotengine/godot/releases/assets/519687862"
 
 [[tools."github:nicodes/akros"]]
-version = "0.0.8"
+version = "0.4.0"
 backend = "github:nicodes/akros"
-specifiers = ["0.0.8"]
+specifiers = ["0.4.0"]
 
 [tools."github:nicodes/akros"."platforms.linux-x64"]
-checksum = "sha256:287dff3f05fb30612ffcc565ce531ba4dddd1d0c0246d7966cad7057e757dc99"
-url = "https://github.com/nicodes/akros/releases/download/v0.0.8/akros-v0.0.8-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/nicodes/akros/releases/assets/838947715"
+checksum = "sha256:d5fcedc8e5b43e6066f1e7a6c5f40857a92c4b197b1274dd21f2b94af8caacbe"
+url = "https://github.com/nicodes/akros/releases/download/v0.4.0/akros-v0.4.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/nicodes/akros/releases/assets/869283534"
 provenance = "github-attestations"
 
 [[tools."github:nicodes/komizo"]]
-version = "0.7.0"
+version = "0.8.0"
 backend = "github:nicodes/komizo"
-specifiers = ["v0.7.0"]
+specifiers = ["v0.8.0"]
 
 [tools."github:nicodes/komizo".options]
 asset_pattern = "komizo_Linux_x86_64.tar.gz"
 
 [tools."github:nicodes/komizo"."platforms.linux-x64"]
-checksum = "sha256:4682f65ad40a4a411c2da3dff9350551d46ba17433bc8513a839cc805efc4aff"
-url = "https://github.com/nicodes/komizo/releases/download/v0.7.0/komizo_Linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/nicodes/komizo/releases/assets/868886261"
+checksum = "sha256:0dd28008dfba5ebb151b746b3e056cef3b488e1682ff79fec7b9f7faac47992d"
+url = "https://github.com/nicodes/komizo/releases/download/v0.8.0/komizo_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/nicodes/komizo/releases/assets/869554394"
 provenance = "github-attestations"
 
 [[tools.gitleaks]]
