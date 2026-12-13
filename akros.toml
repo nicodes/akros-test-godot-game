@@ -2,3 +2,8 @@ version = 1
 stack_version = 1
 stack = "godot-game"
 delivery = "komizo"
+
+[project]
+name = "Akros"
+kind = "support"
+component = "fixture"
