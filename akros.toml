@@ -1,7 +1,10 @@
-version = 1
-stack_version = 1
-stack = "godot-game"
+version = 2
+managed_tests = true
 delivery = "komizo"
+
+[[recipes]]
+name = "godot-app"
+path = "."
 
 [project]
 name = "Akros"
