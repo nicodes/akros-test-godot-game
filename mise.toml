@@ -1,5 +1,5 @@
 [tools]
-"github:nicodes/akros" = "0.7.0"
+"github:nicodes/akros" = "0.8.0"
 "github:nicodes/komizo" = { version = "v0.8.1", asset_pattern = "komizo_Linux_x86_64.tar.gz", bin = "komizo" }
 gh = "2.83.0"
 "github:godotengine/godot" = { version = "4.7.2-stable", asset_pattern = "Godot_v4.7.2-stable_linux.x86_64.zip", rename_exe = "godot" }
@@ -34,7 +34,7 @@ run = "bash tests/shards.sh"
 
 [tasks."test:security"]
 description = "Scan the fixture for secrets"
-run = "gitleaks dir --redact --no-banner ."
+run = "akros recipe security --all-sizes"
 
 [tasks."test:integration"]
 description = "Run the fixture's default scene"
