@@ -34,10 +34,14 @@ jobs:
         run: test -z "$EXPECTED_SOURCE" || test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
         env:
           EXPECTED_SOURCE: ${{ inputs.source }}
-      - run: mise run setup
-      - run: mise run build
-      - run: mise run test:lint
-      - run: mise run test:security
+      - name: Setup
+        run: mise run setup
+      - name: Build
+        run: mise run build
+      - name: Lint
+        run: mise run test:lint
+      - name: Security
+        run: mise run test:security
 
   unit:
     name: ${{ github.event.pull_request.draft == true && 'Draft - Godot unit' || format('Godot unit ({0}/2)', matrix.shard) }}
@@ -55,9 +59,12 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.akros
-      - run: mise run setup
-      - run: mise run build
-      - run: mise run test:godot
+      - name: Setup
+        run: mise run setup
+      - name: Build
+        run: mise run build
+      - name: Test Godot
+        run: mise run test:godot
         env:
           SHARD: ${{ matrix.shard }}
           SHARDS: '2'
@@ -76,6 +83,9 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.akros
-      - run: mise run setup
-      - run: mise run build
-      - run: mise run test:integration
+      - name: Setup
+        run: mise run setup
+      - name: Build
+        run: mise run build
+      - name: Test integration
+        run: mise run test:integration
